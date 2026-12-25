@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pollo Pampeño | Pollo frito en Santa Cruz. Pedí online</title>
+<meta name="description" content="Pollo frito, salchis, burgers y lomitos en 9 sucursales de Santa Cruz de la Sierra. Todos los días de 10:00 a 01:30. Pedí online.">
+<meta name="theme-color" content="#d5121b">
+<meta property="og:title" content="Pollo Pampeño">
+<meta property="og:description" content="Pollo frito recién hecho. Pedí online en Santa Cruz.">
+<meta property="og:image" content="assets/img/portada.jpg">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preload" href="assets/font/luckiest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#menu" data-t="skip">Ir a la carta</a>
+
+<header class="top">
+  <a class="brand" href="#inicio"><img src="assets/img/logo.png" alt="Pampeño" width="400" height="277"></a>
+  <nav aria-label="Principal">
+    <a href="#favoritos" data-t="nav_fav">Favoritos</a>
+    <a href="#ofertas" data-t="nav_deals">Ofertas</a>
+    <a href="#menu" data-t="nav_menu">Carta</a>
+    <a href="#videos" data-t="nav_videos">Videos</a>
+    <a href="#sucursales" data-t="nav_places">Sucursales</a>
+  </nav>
+  <button class="lang" type="button" id="lang" aria-label="Change language">EN</button>
+  <button class="cartbtn" type="button" id="cartOpen">
+    <span data-t="cart">Mi pedido</span> <b id="cartCount">0</b>
+  </button>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-copy">
+    <p class="status" id="status" role="status"></p>
+    <h1 data-th="h1">¡Me hace<br><em>el pollo!</em></h1>
+    <p class="lead" data-t="lead">Pollo frito crocante, salchis, burgers y lomitos. Hecho al momento en 9 sucursales de Santa Cruz.</p>
+    <div class="cta">
+      <a class="btn btn-y" href="#menu" data-t="order_now">Pedir ahora</a>
+      <button class="btn btn-line" type="button" data-pampe data-t="talk">Hablar con Pampe AI</button>
+    </div>
+  </div>
+  <div class="hero-stage">
+    <div class="hero-plate"><img id="heroImg" src="assets/img/triple-presa.webp" alt="Triple presa" width="900" height="563" fetchpriority="high"></div>
+    <div class="hero-tag"><b id="heroPrice">40<small>Bs</small></b><span id="heroName">Triple presa</span>
+      <button type="button" class="btn btn-k" id="heroAdd" data-t="add">Agregar</button></div>
+    <div class="hero-picks" id="heroPicks" role="tablist" aria-label="Platos destacados"></div>
+  </div>
+</section>
+
+<section class="favs" id="favoritos">
+  <h2 data-t="fav_h">Los que vuelan de la cocina</h2>
+  <article class="feast">
+    <img src="assets/img/entero.webp" alt="Pollo entero con arroz y papas" width="900" height="461" loading="lazy">
+    <div>
+      <h3>Pollo entero</h3>
+      <p data-t="feast_p">El pollo completo en 8 presas, con arroz, papas fritas, plátano y salsas. Para la mesa llena.</p>
+      <p class="price">105<small>Bs</small></p>
+      <button class="btn btn-y" type="button" data-add="ENTERO" data-t="add">Agregar</button>
+    </div>
+  </article>
+  <div class="duo">
+    <article class="fav fav-red">
+      <img src="assets/img/salchi-mix.webp" alt="Salchimix" width="900" height="397" loading="lazy">
+      <h3>Salchimix</h3>
+      <p data-t="mix_p">Bandeja para compartir: pollo, carne, salchicha, tocino, huevo, papas y salsas.</p>
+      <div class="row"><p class="price">92<small>Bs</small></p><button class="btn btn-y" type="button" data-add="SALCHIMIX" data-t="add">Agregar</button></div>
+    </article>
+    <article class="fav fav-yellow">
+      <img src="assets/img/salchi-tragon.webp" alt="Salchitragón" width="900" height="651" loading="lazy">
+      <h3>Salchitragón</h3>
+      <p data-t="tragon_p">Dos presas con salchicha, huevo frito, arroz y papas. Para el que llega con hambre.</p>
+      <div class="row"><p class="price">40<small>Bs</small></p><button class="btn btn-k" type="button" data-add="SALCHITRAGON" data-t="add">Agregar</button></div>
+    </article>
+  </div>
+</section>
+
+<section class="deals" id="ofertas">
+  <h2 data-t="deals_h">Para todo bolsillo</h2>
+  <ul class="ladder">
+    <li><img src="assets/img/eco-pierna.webp" alt="" loading="lazy"><div><h3 data-t="d1">El económico</h3><p data-t="d1p">Una presa con arroz, papas y plátano.</p></div><p class="price">16<small>Bs</small></p><button class="btn btn-k" type="button" data-add="ECO_PIERNA" data-t="add">Agregar</button></li>
+    <li><img src="assets/img/salchipapa.webp" alt="" loading="lazy"><div><h3>Salchipapa</h3><p data-t="d2p">Papas, salchicha y huevo frito.</p></div><p class="price">18<small>Bs</small></p><button class="btn btn-k" type="button" data-add="SALCHIPAPA" data-t="add">Agregar</button></li>
+    <li><img src="assets/img/cuarto-pierna.webp" alt="" loading="lazy"><div><h3 data-t="d3">El cuarto</h3><p data-t="d3p">Pierna y contra con todo su acompañamiento.</p></div><p class="price">27<small>Bs</small></p><button class="btn btn-k" type="button" data-add="CUARTO_PIERNA" data-t="add">Agregar</button></li>
+    <li><img src="assets/img/salchipollo.webp" alt="" loading="lazy"><div><h3>Salchipollo</h3><p data-t="d4p">Presa, salchicha, huevo, arroz y papas.</p></div><p class="price">27<small>Bs</small></p><button class="btn btn-k" type="button" data-add="SALCHIPOLLO" data-t="add">Agregar</button></li>
+  </ul>
+  <article class="cbba">
+    <div>
+      <h3 data-t="cbba_h">Cochabamba: burger a 15 Bs</h3>
+      <p data-t="cbba_p">Promo de viernes y sábado anunciada en nuestro TikTok para las sucursales de Cochabamba. Consultá en caja que siga vigente. No se pide por esta web.</p>
+      <a class="btn btn-y" href="#videos" data-t="watch">Ver el video</a>
+    </div>
+    <img src="assets/img/doble-burger.webp" alt="Hamburguesa Pampeño" loading="lazy">
+  </article>
+</section>
+
+<section class="menu" id="menu">
+  <div class="menu-head">
+    <h2 data-t="menu_h">La carta</h2>
+    <label class="search"><span class="sr" data-t="search_l">Buscar en la carta</span>
+      <input type="search" id="q" placeholder="¿Qué se te antoja?" data-tp="search_ph" autocomplete="off"></label>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+  <p class="note" data-t="menu_note">Precios de Santa Cruz en bolivianos. El envío se cobra aparte.</p>
+</section>
+
+<section class="kitchen" id="videos">
+  <div class="kitchen-copy">
+    <h2 data-t="vid_h">Mirá cómo sale de la plancha</h2>
+    <p data-t="vid_p">Sin fotos de catálogo: esto es nuestra cocina, grabado para nuestro TikTok.</p>
+    <a class="btn btn-line" href="https://www.tiktok.com/@pollo_el_pampe" target="_blank" rel="noopener">TikTok @pollo_el_pampe</a>
+  </div>
+  <video class="loop" id="loop" muted loop playsinline preload="none" poster="assets/video/plancha-loop.jpg" src="assets/video/plancha-loop.mp4" aria-label="Hamburguesas en la plancha"></video>
+  <div class="reels">
+    <figure><video controls playsinline preload="none" poster="assets/video/presas.jpg" src="assets/video/presas.mp4"></video><figcaption data-t="r1">¿Cuántas presas salen de un pollo?</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="assets/video/burger.jpg" src="assets/video/burger.mp4"></video><figcaption data-t="r2">Armando la burger</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="assets/video/san-aurelio.jpg" src="assets/video/san-aurelio.mp4"></video><figcaption data-t="r3">Sucursal San Aurelio</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="assets/video/pipoquines.jpg" src="assets/video/pipoquines.mp4"></video><figcaption>Pipoquines</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="assets/video/promo-cbba.jpg" src="assets/video/promo-cbba.mp4"></video><figcaption data-t="r5">Promo en Cochabamba</figcaption></figure>
+  </div>
+</section>
+
+<section class="places" id="sucursales">
+  <h2 data-t="pl_h">9 sucursales en Santa Cruz</h2>
+  <p data-t="pl_p">Todos los días de 10:00 a 01:30. Recojo listo en 12 a 15 minutos, envío en 20 a 40.</p>
+  <button class="btn btn-k" type="button" id="nearest" data-t="near">Ver la más cercana</button>
+  <p id="nearMsg" role="status"></p>
+  <ul id="branches"></ul>
+  <div class="fees">
+    <h3 data-t="fees_h">Envío referencial</h3>
+    <ul><li>0 a 1 km <b>10 Bs</b></li><li>1 a 2 km <b>12 Bs</b></li><li>2 a 3 km <b>15 Bs</b></li><li>3 a 4 km <b>18 Bs</b></li><li>4 a 5 km <b>20 Bs</b></li></ul>
+    <p data-t="fees_p">Se confirma al despachar. Más de 5 km lo cotiza el operador.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="assets/img/logo.png" alt="Pampeño" width="400" height="277" loading="lazy">
+  <p data-t="foot">¡Gracias por venir, broder!</p>
+  <p class="links">
+    <a href="https://wa.me/59167721020" target="_blank" rel="noopener">WhatsApp 67721020</a>
+    <a href="https://www.tiktok.com/@pollo_el_pampe" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://www.instagram.com/pollo_pampeno_/" target="_blank" rel="noopener">Instagram</a>
+  </p>
+</footer>
+
+<button class="pampe-fab" type="button" data-pampe aria-haspopup="dialog"><img src="assets/img/logo.png" alt=""><span>Pampe AI</span></button>
+
+<dialog id="cart" class="drawer" aria-labelledby="cartTitle">
+  <header><h2 id="cartTitle" data-t="cart">Mi pedido</h2><button type="button" class="x" data-close aria-label="Cerrar">×</button></header>
+  <div class="drawer-body">
+    <ul id="lines"></ul>
+    <p id="empty" data-t="empty">Todavía no agregaste nada. Empezá por la carta.</p>
+    <form id="checkout" novalidate>
+      <fieldset><legend data-t="how">¿Cómo lo querés?</legend>
+        <label><input type="radio" name="mode" value="delivery" checked> <span data-t="delivery">Envío a domicilio</span></label>
+        <label><input type="radio" name="mode" value="pickup"> <span data-t="pickup">Paso a recoger</span></label>
+      </fieldset>
+      <label><span data-t="branch">Sucursal</span><select name="branch" required></select></label>
+      <label><span data-t="name">Tu nombre</span><input name="name" autocomplete="name" required></label>
+      <label><span data-t="phone">Celular</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      <div id="addrBox">
+        <label><span data-t="address">Dirección y referencia</span><textarea name="address" rows="2" autocomplete="street-address"></textarea></label>
+        <button type="button" class="link" id="locate" data-t="share_loc">Usar mi ubicación para calcular el envío</button>
+        <p id="feeMsg" role="status"></p>
+      </div>
+      <label><span data-t="notes">Notas (opcional)</span><input name="notes"></label>
+      <p class="err" id="err" role="alert"></p>
+      <div class="pay">
+        <p class="total"><span data-t="total">Total de productos</span> <b id="total">0 Bs</b></p>
+        <button class="btn btn-wa" type="submit" data-t="send_wa">Enviar pedido por WhatsApp</button>
+      </div>
+      <p class="note" data-t="wa_note">Se abre WhatsApp con tu pedido escrito. Tocá enviar para confirmarlo. No se paga en esta web.</p>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="pampe" class="chat" aria-labelledby="pampeTitle">
+  <header><img src="assets/img/logo.png" alt=""><div><h2 id="pampeTitle">Pampe AI</h2><p data-t="pampe_sub">Recepcionista virtual</p></div><button type="button" class="x" data-close aria-label="Cerrar">×</button></header>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form id="say"><input id="msg" autocomplete="off" placeholder="Escribí acá..." data-tp="say_ph" aria-label="Mensaje"><button class="btn btn-y" data-t="send">Enviar</button></form>
+</dialog>
+
+<button type="button" class="orderbar" id="orderBar" hidden><span data-t="see_order">Ver mi pedido</span><b id="barTotal"></b></button>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/pampe.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
