@@ -16,6 +16,7 @@
 <body>
 <a class="skip" href="#menu" data-t="skip">Ir a la carta</a>
 
+<div id="progress" aria-hidden="true"></div>
 <header class="top">
   <a class="brand" href="#inicio"><img src="assets/img/logo.png" alt="Pampeño" width="400" height="277"></a>
   <nav aria-label="Principal">
@@ -33,6 +34,7 @@
 
 <main>
 <section class="hero" id="inicio">
+  <canvas id="fx3d" aria-hidden="true"></canvas>
   <div class="hero-copy">
     <p class="status" id="status" role="status"></p>
     <h1 data-th="h1">¡Me hace<br><em>el pollo!</em></h1>
@@ -43,12 +45,15 @@
     </div>
   </div>
   <div class="hero-stage">
+    <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="hero-plate"><img id="heroImg" src="assets/img/triple-presa.webp" alt="Triple presa" width="900" height="563" fetchpriority="high"></div>
     <div class="hero-tag"><b id="heroPrice">40<small>Bs</small></b><span id="heroName">Triple presa</span>
       <button type="button" class="btn btn-k" id="heroAdd" data-t="add">Agregar</button></div>
     <div class="hero-picks" id="heroPicks" role="tablist" aria-label="Platos destacados"></div>
   </div>
 </section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><div><span>Pollo frito</span><b>★</b><span>Salchipollo</span><b>★</b><span>Burgers</span><b>★</b><span>Lomitos</span><b>★</b><span>10:00 a 01:30</span><b>★</b><span>9 sucursales</span><b>★</b></div><div><span>Pollo frito</span><b>★</b><span>Salchipollo</span><b>★</b><span>Burgers</span><b>★</b><span>Lomitos</span><b>★</b><span>10:00 a 01:30</span><b>★</b><span>9 sucursales</span><b>★</b></div></div></div>
 
 <section class="favs" id="favoritos">
   <h2 data-t="fav_h">Los que vuelan de la cocina</h2>
@@ -101,7 +106,7 @@
     <label class="search"><span class="sr" data-t="search_l">Buscar en la carta</span>
       <input type="search" id="q" placeholder="¿Qué se te antoja?" data-tp="search_ph" autocomplete="off"></label>
   </div>
-  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="tabs" data-lenis-prevent-touch id="tabs" role="tablist"></div>
   <div class="grid" id="grid" aria-live="polite"></div>
   <p class="note" data-t="menu_note">Precios de Santa Cruz en bolivianos. El envío se cobra aparte.</p>
 </section>
@@ -137,6 +142,48 @@
 </main>
 
 <footer>
+<section class="funnel" id="pedir">
+  <h2 data-t="fn_h">Pedí en 3 pasos</h2>
+  <p class="funnel-sub" data-t="fn_sub">Tu pedido sale por WhatsApp con la sucursal más cercana ya elegida.</p>
+  <ol class="steps">
+    <li><button type="button" data-step="0" aria-current="step"><b>Elegí</b></button></li>
+    <li><button type="button" data-step="1"><b data-t="st2">Entrega</b></button></li>
+    <li><button type="button" data-step="2"><b data-t="st3">Enviá</b></button></li>
+  </ol>
+  <div class="step-card">
+    <div class="step" data-panel="0">
+      <div class="picks" id="picks"></div>
+      <a class="link-y" href="#menu" data-t="fn_all">Ver toda la carta</a>
+    </div>
+    <div class="step" data-panel="1" hidden>
+      <div class="seg" role="radiogroup">
+        <label><input type="radio" name="f_mode" value="delivery" checked><span data-t="delivery">Envío a domicilio</span></label>
+        <label><input type="radio" name="f_mode" value="pickup"><span data-t="pickup">Paso a recoger</span></label>
+      </div>
+      <button type="button" class="btn btn-y" id="fnNear" data-t="fn_near">📍 Usar mi sucursal más cercana</button>
+      <p id="fnNearMsg" role="status"></p>
+      <label class="f"><span data-t="branch">Sucursal</span><select id="f_branch"></select></label>
+      <label class="f" id="f_addrBox"><span data-t="address">Dirección y referencia</span><input id="f_address" autocomplete="street-address"></label>
+      <label class="f"><span data-t="when">¿Para qué hora? (vacío = ahora)</span><input type="time" id="f_when"></label>
+    </div>
+    <div class="step" data-panel="2" hidden>
+      <label class="f"><span data-t="name">Tu nombre</span><input id="f_name" autocomplete="name"></label>
+      <label class="f"><span data-t="phone">Celular</span><input id="f_phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+      <p class="f-sum" id="f_sum"></p>
+    </div>
+    <p class="err" id="fnErr" role="alert"></p>
+    <div class="step-nav">
+      <button type="button" class="btn btn-line" id="fnBack" data-t="back" hidden>Atrás</button>
+      <p class="f-total"><b id="fnTotal">0 Bs</b></p>
+      <button type="button" class="btn btn-y" id="fnNext" data-t="next">Siguiente</button>
+      <button type="button" class="btn btn-wa" id="fnSend" data-t="send_wa" hidden>Enviar pedido por WhatsApp</button>
+    </div>
+  </div>
+  <div class="talk">
+    <a class="btn btn-wa" href="https://wa.me/59167721020" target="_blank" rel="noopener" data-t="write_wa">Escribinos por WhatsApp</a>
+    <button type="button" class="btn btn-y" data-pampe data-t="talk">Hablar con Pampe AI</button>
+  </div>
+</section>
   <img src="assets/img/logo.png" alt="Pampeño" width="400" height="277" loading="lazy">
   <p data-t="foot">¡Gracias por venir, broder!</p>
   <p class="links">
@@ -148,7 +195,7 @@
 
 <button class="pampe-fab" type="button" data-pampe aria-haspopup="dialog"><img src="assets/img/logo.png" alt=""><span>Pampe AI</span></button>
 
-<dialog id="cart" class="drawer" aria-labelledby="cartTitle">
+<dialog id="cart" data-lenis-prevent class="drawer" aria-labelledby="cartTitle">
   <header><h2 id="cartTitle" data-t="cart">Mi pedido</h2><button type="button" class="x" data-close aria-label="Cerrar">×</button></header>
   <div class="drawer-body">
     <ul id="lines"></ul>
@@ -166,6 +213,7 @@
         <button type="button" class="link" id="locate" data-t="share_loc">Usar mi ubicación para calcular el envío</button>
         <p id="feeMsg" role="status"></p>
       </div>
+      <label><span data-t="when">¿Para qué hora? (vacío = ahora)</span><input type="time" name="when"></label>
       <label><span data-t="notes">Notas (opcional)</span><input name="notes"></label>
       <p class="err" id="err" role="alert"></p>
       <div class="pay">
@@ -177,7 +225,7 @@
   </div>
 </dialog>
 
-<dialog id="pampe" class="chat" aria-labelledby="pampeTitle">
+<dialog id="pampe" data-lenis-prevent class="chat" aria-labelledby="pampeTitle">
   <header><img src="assets/img/logo.png" alt=""><div><h2 id="pampeTitle">Pampe AI</h2><p data-t="pampe_sub">Recepcionista virtual</p></div><button type="button" class="x" data-close aria-label="Cerrar">×</button></header>
   <div class="log" id="log" aria-live="polite"></div>
   <div class="chips" id="chips"></div>
@@ -191,5 +239,10 @@
 <script src="js/core.js"></script>
 <script src="js/pampe.js"></script>
 <script src="js/app.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/hero3d.js"></script>
 </body>
 </html>

@@ -29,6 +29,9 @@
     return m >= 600 || m < 90;
   }
 
+  /* a pickup or delivery time the kitchen is open for, or empty for "now" */
+  const validTime = t => { if (!t) return true; const [h, m] = String(t).split(':').map(Number), x = h * 60 + m; return x >= 600 || x <= 90; };
+
   const validPhone = p => /^(\+?591)?[67]\d{7}$/.test(String(p).replace(/[\s()-]/g, ''));
 
   function problems(cart, o) {
@@ -38,6 +41,7 @@
     if (!String(o.name || '').trim()) p.push('name');
     if (!validPhone(o.phone || '')) p.push('phone');
     if (o.mode === 'delivery' && !String(o.address || '').trim() && !o.pos) p.push('address');
+    if (!validTime(o.when)) p.push('when');
     return p;
   }
 
@@ -46,7 +50,8 @@
     const lines = Object.entries(cart).map(([s, q]) => `• ${q} x ${item(s).name} = ${item(s).price * q} Bs`);
     const out = ['¡Hola Pampeño! Quiero hacer un pedido:', '', ...lines, '', `Total productos: ${total(cart)} Bs`, '',
       o.mode === 'delivery' ? 'Entrega: envío a domicilio' : 'Entrega: paso a recoger',
-      `Sucursal: ${o.branch}`, `Nombre: ${o.name.trim()}`, `Celular: ${o.phone.trim()}`];
+      `Sucursal: ${o.branch}${o.pos && nearest(o.pos).id === o.branch ? ` (la más cercana al cliente, ${km(o.pos, nearest(o.pos)).toFixed(1)} km)` : ''}`,
+      `Hora: ${o.when || 'lo antes posible'}`, `Nombre: ${o.name.trim()}`, `Celular: ${o.phone.trim()}`];
     if (o.mode === 'delivery') {
       if (o.address && o.address.trim()) out.push(`Dirección: ${o.address.trim()}`);
       if (o.pos) {
@@ -60,6 +65,6 @@
   }
   const waLink = text => `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(text)}`;
 
-  const api = { D, item, add, count, total, km, fee, nearest, isOpen, validPhone, problems, orderText, waLink };
+  const api = { D, item, add, count, total, km, fee, nearest, isOpen, validPhone, validTime, problems, orderText, waLink };
   if (typeof module !== 'undefined') module.exports = api; else root.PampeCore = api;
 })(this);

@@ -54,7 +54,7 @@
   const S = {
     es: {
       hi: '¡Hola, broder! Soy Pampe AI, tu recepcionista. Puedo recomendarte, armar tu pedido y dejarlo listo para WhatsApp. ¿Qué se te antoja?',
-      c_rec: 'Recomendame algo', c_order: 'Quiero pedir', c_deals: 'Lo más barato', c_places: 'Sucursales', c_hours: 'Horario', c_cart: 'Ver mi pedido', c_done: 'Finalizar pedido', c_more: 'Agregar más', c_cancel: 'Cancelar', c_human: 'Hablar con una persona',
+      c_rec: 'Recomendame algo', c_order: 'Quiero pedir', c_deals: 'Lo más barato', c_places: 'Sucursales', c_hours: 'Horario', c_cart: 'Ver mi pedido', c_done: 'Finalizar pedido', c_more: 'Agregar más', c_cancel: 'Cancelar', c_human: 'Hablar con una persona', c_near: '📍 La más cercana',
       who: '¿Para cuántas personas?', one: 'Para 1', two: 'Para 2', family: 'Familia (4+)', chicken: 'Elegí un plato o escribilo, por ejemplo "2 salchipollos y 1 pollo entero".',
       rec1: 'Para vos solo, el Cuarto ala-pecho (30 Bs) o el Salchitragón (40 Bs) si venís con hambre.', rec2: 'Para dos, el Salchimix (92 Bs) es la bandeja para compartir.', rec4: 'Para la familia, el Pollo entero (105 Bs): 8 presas con arroz, papas, plátano y salsas.',
       added: l => `Listo, agregué ${l}.`, total: t => `Vas en ${t} Bs.`, empty: 'Tu pedido está vacío todavía.', cart: (l, t) => `Tu pedido:\n${l}\nTotal productos: ${t} Bs`,
@@ -76,7 +76,7 @@
     },
     en: {
       hi: "Hi! I'm Pampe AI, your receptionist. I can recommend dishes, build your order and get it ready for WhatsApp. What are you craving?",
-      c_rec: 'Recommend something', c_order: 'I want to order', c_deals: 'Best value', c_places: 'Branches', c_hours: 'Hours', c_cart: 'View my order', c_done: 'Check out', c_more: 'Add more', c_cancel: 'Cancel', c_human: 'Talk to a person',
+      c_rec: 'Recommend something', c_order: 'I want to order', c_deals: 'Best value', c_places: 'Branches', c_hours: 'Hours', c_cart: 'View my order', c_done: 'Check out', c_more: 'Add more', c_cancel: 'Cancel', c_human: 'Talk to a person', c_near: '📍 Closest to me',
       who: 'How many people?', one: 'Just me', two: 'For 2', family: 'Family (4+)', chicken: 'Pick a dish or type it, for example "2 salchipollos and 1 whole chicken".',
       rec1: 'Just you: the Cuarto ala-pecho (30 Bs), or the Salchitragón (40 Bs) if you are very hungry.', rec2: 'For two, the Salchimix (92 Bs) is the sharing tray.', rec4: 'For the family: Pollo entero (105 Bs), 8 pieces with rice, fries, plantain and sauces.',
       added: l => `Done, I added ${l}.`, total: t => `You are at ${t} Bs.`, empty: 'Your order is still empty.', cart: (l, t) => `Your order:\n${l}\nItems total: ${t} Bs`,
@@ -115,7 +115,7 @@
       step = next;
       const p = prefix ? prefix + '\n\n' : '';
       if (next === 'mode') return say(p + x.mode, [chip(x.delivery, '/m delivery'), chip(x.pickup, '/m pickup'), cancel]);
-      if (next === 'branch') return say(p + x.branch, [...D.branches.map((b, i) => chip(b.name, '/b ' + i)), cancel]);
+      if (next === 'branch') return say(p + x.branch, [chip(x.c_near, '/near'), ...D.branches.map((b, i) => chip(b.name, '/b ' + i)), cancel]);
       if (next === 'name') return say(p + x.name, [...(o.name ? [chip(o.name)] : []), cancel]);
       if (next === 'phone') return say(p + x.phone, [...(o.phone ? [chip(o.phone)] : []), cancel]);
       if (next === 'address') return say(p + x.address, [...(o.address ? [chip(o.address)] : []), cancel]);

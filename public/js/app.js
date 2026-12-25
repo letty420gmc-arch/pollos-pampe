@@ -15,7 +15,7 @@
 
   /* ---------- language: Spanish is in the HTML, English is here ---------- */
   const EN = {
-    skip: 'Skip to menu', see_order: 'View my order', nav_fav: 'Favorites', nav_deals: 'Deals', nav_menu: 'Menu', nav_videos: 'Videos', nav_places: 'Branches', cart: 'My order',
+    skip: 'Skip to menu', see_order: 'View my order', fn_h: 'Order in 3 steps', fn_sub: 'Your order goes out on WhatsApp with your closest branch already chosen.', st2: 'Delivery', st3: 'Send', fn_all: 'See the full menu', fn_near: '📍 Use my closest branch', when: 'What time? (empty = now)', back: 'Back', next: 'Next', write_wa: 'Message us on WhatsApp', nav_fav: 'Favorites', nav_deals: 'Deals', nav_menu: 'Menu', nav_videos: 'Videos', nav_places: 'Branches', cart: 'My order',
     h1: 'Chicken<br><em>done right!</em>', lead: 'Crispy fried chicken, salchis, burgers and lomitos. Made to order at 9 branches in Santa Cruz.',
     order_now: 'Order now', talk: 'Talk to Pampe AI', add: 'Add', fav_h: 'Flying out of the kitchen',
     feast_p: 'The whole bird in 8 pieces, with rice, fries, plantain and sauces. For a full table.',
@@ -29,8 +29,8 @@
     send_wa: 'Send order on WhatsApp', wa_note: 'WhatsApp opens with your order written. Press send to confirm it. No payment happens on this site.', pampe_sub: 'Virtual receptionist', say_ph: 'Type here...', send: 'Send'
   };
   const JS = {
-    es: { open: 'Abierto ahora, hasta la 01:30', closed: 'Cerrado. Abrimos a las 10:00', all: 'Todo', pollos: 'Pollos', salchis: 'Salchis', burgers: 'Burgers y lomitos', compartir: 'Para compartir', porciones: 'Porciones', none: 'No hay nada con ese nombre. Probá "pollo" o "burger".', added: n => `${n} agregado`, how: 'Cómo llegar', locating: 'Buscando tu ubicación...', noloc: 'No pudimos leer tu ubicación. Escribí la dirección.', near: (n, d) => `La más cercana es ${n}, a ${d} km en línea recta.`, fee: (d, f) => f === null ? `Estás a ${d} km: el operador cotiza el envío.` : `Estás a ${d} km. Envío referencial: ${f} Bs.`, p: { cart: 'agregá un producto', branch: 'elegí la sucursal', name: 'poné tu nombre', phone: 'revisá el celular (8 dígitos)', address: 'poné tu dirección' }, fix: 'Falta: ', pick: 'Elegí...' },
-    en: { open: 'Open now, until 01:30', closed: 'Closed. We open at 10:00', all: 'All', pollos: 'Chicken', salchis: 'Salchis', burgers: 'Burgers & lomitos', compartir: 'To share', porciones: 'Sides', none: 'Nothing by that name. Try "pollo" or "burger".', added: n => `${n} added`, how: 'Directions', locating: 'Finding you...', noloc: 'We could not read your location. Type the address.', near: (n, d) => `Closest is ${n}, ${d} km in a straight line.`, fee: (d, f) => f === null ? `You are ${d} km away: the operator quotes delivery.` : `You are ${d} km away. Estimated delivery: ${f} Bs.`, p: { cart: 'add an item', branch: 'choose a branch', name: 'add your name', phone: 'check the mobile (8 digits)', address: 'add your address' }, fix: 'Missing: ', pick: 'Choose...' }
+    es: { open: 'Abierto ahora, hasta la 01:30', closed: 'Cerrado. Abrimos a las 10:00', all: 'Todo', pollos: 'Pollos', salchis: 'Salchis', burgers: 'Burgers y lomitos', compartir: 'Para compartir', porciones: 'Porciones', none: 'No hay nada con ese nombre. Probá "pollo" o "burger".', added: n => `${n} agregado`, how: 'Cómo llegar', locating: 'Buscando tu ubicación...', noloc: 'No pudimos leer tu ubicación. Escribí la dirección.', near: (n, d) => `La más cercana es ${n}, a ${d} km en línea recta.`, fee: (d, f) => f === null ? `Estás a ${d} km: el operador cotiza el envío.` : `Estás a ${d} km. Envío referencial: ${f} Bs.`, p: { cart: 'agregá un producto', branch: 'elegí la sucursal', name: 'poné tu nombre', phone: 'revisá el celular (8 dígitos)', address: 'poné tu dirección', when: 'elegí una hora entre las 10:00 y la 01:30' }, fix: 'Falta: ', pick: 'Elegí...' },
+    en: { open: 'Open now, until 01:30', closed: 'Closed. We open at 10:00', all: 'All', pollos: 'Chicken', salchis: 'Salchis', burgers: 'Burgers & lomitos', compartir: 'To share', porciones: 'Sides', none: 'Nothing by that name. Try "pollo" or "burger".', added: n => `${n} added`, how: 'Directions', locating: 'Finding you...', noloc: 'We could not read your location. Type the address.', near: (n, d) => `Closest is ${n}, ${d} km in a straight line.`, fee: (d, f) => f === null ? `You are ${d} km away: the operator quotes delivery.` : `You are ${d} km away. Estimated delivery: ${f} Bs.`, p: { cart: 'add an item', branch: 'choose a branch', name: 'add your name', phone: 'check the mobile (8 digits)', address: 'add your address', when: 'pick a time between 10:00 and 01:30' }, fix: 'Missing: ', pick: 'Choose...' }
   };
   let lang = store.get('pp_lang', 'es');
   const L = () => JS[lang];
@@ -54,6 +54,7 @@
     renderCart();
     if (n > 0 && !quiet) {
       toast(L().added(C.item(sku).name));
+      dispatchEvent(new CustomEvent('pp:add', { detail: C.item(sku) }));
       const b = $('#cartOpen'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
     }
   }
@@ -73,7 +74,73 @@
         el('div', {}, el('strong', { textContent: i.name }), el('div', { textContent: i.price * q + ' Bs' })),
         el('div', { className: 'qty' }, step('−', -1), el('b', { textContent: q }), step('+', 1)));
     }));
+    renderFunnel();
+    if (form.elements.branch.options.length) mirror();
   }
+
+  /* ---------- 3 step funnel in the footer: a second view of the same order ---------- */
+  const PICKS = ['ENTERO', 'SALCHIMIX', 'TRIPLE', 'SALCHIPOLLO', 'DOBLE_BURGER', 'ECO_ALA'];
+  let step = 0, branchChosen = false, asked = false;
+  function renderFunnel() {
+    $('#picks').replaceChildren(...PICKS.map(sku => {
+      const i = C.item(sku), q = cart[sku] || 0;
+      return el('div', { className: 'pick' + (q ? ' on' : '') },
+        el('img', { src: i.img, alt: '', loading: 'lazy' }), el('strong', { textContent: i.name }), el('span', { textContent: i.price + ' Bs' }),
+        el('div', { className: 'qty' },
+          el('button', { type: 'button', textContent: '−', disabled: !q, 'aria-label': `− ${i.name}`, onclick: () => add(sku, -1, true) }),
+          el('b', { textContent: q }),
+          el('button', { type: 'button', textContent: '+', 'aria-label': `+ ${i.name}`, onclick: () => add(sku, 1, true) })));
+    }));
+    $('#fnTotal').textContent = `${C.count(cart)} · ${C.total(cart)} Bs`;
+  }
+  function mirror() {
+    const o = order();
+    for (const k of ['branch', 'address', 'when', 'name', 'phone']) { const f = $('#f_' + k); if (f !== document.activeElement) f.value = o[k] || ''; }
+    $$('[name=f_mode]').forEach(r => { r.checked = r.value === o.mode; });
+    $('#f_addrBox').hidden = o.mode !== 'delivery';
+    const b = D.branches.find(x => x.id === o.branch);
+    $('#f_sum').textContent = [Object.entries(cart).map(([s, q]) => `${q} x ${C.item(s).name}`).join(', '), b && b.name].filter(Boolean).join(' · ');
+  }
+  function go(n) {
+    $('#fnErr').textContent = '';
+    if (n > 0 && !C.count(cart)) { $('#fnErr').textContent = L().fix + L().p.cart + '.'; n = 0; }
+    step = n;
+    $$('[data-panel]').forEach(p => { p.hidden = Number(p.dataset.panel) !== n; });
+    $$('[data-step]').forEach(b => { b.toggleAttribute('aria-current', Number(b.dataset.step) === n); b.classList.toggle('done', Number(b.dataset.step) < n); });
+    $('#fnBack').hidden = n === 0; $('#fnNext').hidden = n === 2; $('#fnSend').hidden = n !== 2;
+    if (n === 1 && !pos && !asked) useNearest();
+    window.ScrollTrigger?.refresh();
+  }
+  /* The closest branch is picked for the customer unless they chose one themselves. */
+  function useNearest(force) {
+    asked = true;
+    $('#fnNearMsg').textContent = L().locating;
+    locate(p => {
+      if (!p) { $('#fnNearMsg').textContent = L().noloc; return; }
+      pos = p;
+      const n = C.nearest(p);
+      if (force || !branchChosen) form.elements.branch.value = n.id;
+      $('#fnNearMsg').textContent = L().near(n.name, n.km.toFixed(1));
+      renderBranches(n.id); sync();
+    });
+  }
+  $$('[data-step]').forEach(b => { b.onclick = () => go(Number(b.dataset.step)); });
+  $('#fnNext').onclick = () => {
+    if (step === 1) {
+      const bad = C.problems(cart, order()).filter(k => ['branch', 'address', 'when'].includes(k));
+      if (bad.length) { $('#fnErr').textContent = L().fix + bad.map(k => L().p[k]).join(', ') + '.'; return; }
+    }
+    go(step + 1);
+  };
+  $('#fnBack').onclick = () => go(step - 1);
+  $('#fnNear').onclick = () => useNearest(true);
+  for (const k of ['branch', 'address', 'when', 'name', 'phone']) $('#f_' + k).addEventListener('input', e => { if (k === 'branch') branchChosen = true; setOrder({ [k]: e.target.value }); });
+  $$('[name=f_mode]').forEach(r => r.addEventListener('change', () => setOrder({ mode: r.value })));
+  $('#fnSend').onclick = () => {
+    const o = order(), bad = C.problems(cart, o);
+    $('#fnErr').textContent = bad.length ? L().fix + bad.map(k => L().p[k]).join(', ') + '.' : '';
+    if (!bad.length) window.open(C.waLink(C.orderText(cart, o)), '_blank', 'noopener');
+  };
 
   function renderMenu() {
     const cats = ['all', 'pollos', 'salchis', 'burgers', 'compartir', 'porciones'];
@@ -93,6 +160,7 @@
     $('#branches').replaceChildren(...D.branches.map(b => el('li', { className: b.id === nearId ? 'near' : '' },
       el('b', { textContent: b.name }), el('a', { href: b.map, target: '_blank', rel: 'noopener', textContent: L().how }))));
     const sel = form.elements.branch, v = sel.value || store.get('pp_who', {}).branch || '';
+    $('#f_branch').replaceChildren(el('option', { value: '', textContent: L().pick }), ...D.branches.map(b => el('option', { value: b.id, textContent: b.name })));
     sel.replaceChildren(el('option', { value: '', textContent: L().pick }), ...D.branches.map(b => el('option', { value: b.id, textContent: b.name })));
     sel.value = v;
   }
@@ -131,8 +199,9 @@
     store.set('pp_who', { name: o.name, phone: o.phone, branch: o.branch, address: o.address });
     const b = D.branches.find(x => x.id === o.branch);
     $('#feeMsg').textContent = pos && b ? L().fee(C.km(pos, b).toFixed(1), C.fee(C.km(pos, b))) : '';
+    mirror();
   }
-  form.addEventListener('input', sync);
+  form.addEventListener('input', e => { if (e.target.name === 'branch') branchChosen = true; sync(); });
   form.addEventListener('submit', e => {
     e.preventDefault();
     const o = order(), bad = C.problems(cart, o);
@@ -151,7 +220,7 @@
     locate(p => {
       pos = p;
       if (!p) { $('#feeMsg').textContent = L().noloc; return; }
-      if (!form.elements.branch.value) form.elements.branch.value = C.nearest(p).id;
+      if (!branchChosen) form.elements.branch.value = C.nearest(p).id;
       sync();
     });
   };
@@ -167,8 +236,14 @@
 
   /* ---------- dialogs ---------- */
   const openDialog = d => { $$('dialog[open]').forEach(x => x !== d && x.close()); if (!d.open) d.showModal(); };
-  $('#cartOpen').onclick = () => openDialog($('#cart'));
-  $('#orderBar').onclick = () => openDialog($('#cart'));
+  function openCart() {
+    openDialog($('#cart'));
+    if (C.count(cart) && !pos && !asked) { asked = true; $('#locate').click(); }
+  }
+  $('#cartOpen').onclick = openCart;
+  $('#orderBar').onclick = openCart;
+  /* the funnel has its own total and buttons, so the floating bar steps aside there */
+  new IntersectionObserver(([e]) => document.body.classList.toggle('in-funnel', e.isIntersecting)).observe($('footer'));
   new IntersectionObserver(([e]) => document.body.classList.toggle('in-hero', e.intersectionRatio > .35), { threshold: [0, .35, .6] }).observe($('#inicio'));
   $$('[data-close]').forEach(b => { b.onclick = () => b.closest('dialog').close(); });
   $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
@@ -189,6 +264,16 @@
   const history = [];
   async function send(value, label) {
     bubble('me', label || value);
+    if (value === '/near') {
+      locate(p => {
+        if (!p) { bubble('bot', L().noloc); return reply(bot.handle('')); }
+        pos = p;
+        const n = C.nearest(p);
+        bubble('bot', L().near(n.name, n.km.toFixed(1)));
+        reply(bot.handle('/b ' + D.branches.findIndex(b => b.id === n.id)));
+      });
+      return;
+    }
     const r = bot.handle(value);
     /* Free-form questions can go to the optional language model (functions/api/pampe.js). */
     if (r.unknown && location.protocol.startsWith('http')) {
@@ -219,7 +304,7 @@
     $$('[data-th]').forEach(e => { e.innerHTML = d[e.dataset.th]; });
     $$('[data-tp]').forEach(e => { e.placeholder = d[e.dataset.tp]; });
     $('#lang').textContent = lang === 'en' ? 'ES' : 'EN';
-    status(); renderMenu(); renderBranches(); sync();
+    status(); renderMenu(); renderBranches(); renderFunnel(); sync();
   }
   $('#lang').onclick = () => { lang = lang === 'en' ? 'es' : 'en'; store.set('pp_lang', lang); log.replaceChildren(); $('#chips').replaceChildren(); applyLang(); };
   $('#q').addEventListener('input', renderMenu);

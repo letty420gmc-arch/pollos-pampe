@@ -33,3 +33,10 @@ Videos: TikTok @pollo_el_pampe. Fonts: Luckiest Guy (Apache 2.0), Barlow (OFL).
 - Prices: the live ordering page and the printed burger/lomito menu differ (the site uses the ordering page).
 - Cochabamba 15 Bs burger promo: posted 27 November 2026.
 - Rights to publish the people shown in the videos.
+
+## Motion and 3D
+- `public/js/fx.js`: GSAP + ScrollTrigger animations and Lenis smooth scrolling (libraries in `public/vendor/`). Skipped when the visitor asks for reduced motion.
+- `public/js/hero3d.js`: built three.js hero scene. Edit `tools/hero3d.js`, then run `sh tools/build.sh`.
+
+## Footer order funnel
+Three steps that share the same cart as the drawer and Pampe AI. It picks the closest branch from the visitor's location (they can change it). All orders go to the one WhatsApp number in `public/js/data.js`, with the branch named in the message.

@@ -14,7 +14,7 @@ function shop(lang = 'es') {
 test('every menu image and page asset exists', () => {
   const root = path.join(__dirname, '../public');
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  const refs = [...html.matchAll(/(?:src|poster|href)="((?:assets|js|css)\/[^"]+)"/g)].map(m => m[1]);
+  const refs = [...html.matchAll(/(?:src|poster|href)="((?:assets|js|css|vendor)\/[^"]+)"/g)].map(m => m[1]);
   for (const f of [...refs, ...C.D.items.map(i => i.img)]) assert.ok(fs.existsSync(path.join(root, f)), f);
 });
 
@@ -125,4 +125,20 @@ test('plurals, modifiers, bad quantities, ambiguous dishes and drinks', () => {
   assert.strictEqual(b.step, 'mode');
   b.handle('cancelar'); b.handle('quita todo');
   assert.deepStrictEqual(s.c, {});
+});
+
+test('scheduled time, closest-branch tag, and every local script exists', () => {
+  const o = { mode: 'pickup', branch: 'Plan 3000, plaza El Mechero', name: 'Ana', phone: '71234567', when: '19:30', pos: { lat: -17.8382, lng: -63.1226 } };
+  const msg = C.orderText({ ENTERO: 1 }, o);
+  assert.match(msg, /Hora: 19:30/);
+  assert.match(msg, /Plan 3000, plaza El Mechero \(la más cercana al cliente/);
+  assert.deepStrictEqual(C.problems({ ENTERO: 1 }, { ...o, when: '05:00' }), ['when']);
+  const html = fs.readFileSync(path.join(__dirname, '../public/index.html'), 'utf8');
+  for (const [, f] of html.matchAll(/<script src="([^"]+)"/g)) assert.ok(fs.existsSync(path.join(__dirname, '../public', f)), f);
+});
+
+test('Pampe offers the closest branch', () => {
+  const s = shop(), b = s.bot;
+  b.handle('1 entero'); b.handle('finalizar');
+  assert.ok(b.handle('recoger').chips.some(c => c.value === '/near'));
 });
