@@ -1,0 +1,40 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Afiche | Pollo Pampeño</title><link rel="icon" href="../assets/img/logo.png"><link rel="stylesheet" href="shared.css">
+<style>
+body{background:var(--black);color:#fff;overflow-x:hidden}
+.poster{position:relative;isolation:isolate;max-width:1200px;margin:auto;padding:28px 24px 120px}
+html{overflow-x:hidden}body{position:relative;overflow:hidden}
+.red,.yel{position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.red{background:var(--red);width:75vw;height:2200px;left:-55vw;top:-200px}
+.yel{background:var(--yellow);width:60vw;height:760px;right:-30vw;top:-340px}
+header{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+header img{width:clamp(150px,24vw,280px)}
+h1{background:#fff;color:var(--black);font:700 clamp(3.4rem,10vw,7.5rem)/1 Bw;padding:0 .3em .08em;rotate:-3deg;clip-path:polygon(4% 0,100% 6%,96% 100%,0 92%);box-shadow:0 8px 0 #0004}
+.open{width:100%;text-align:center;font-weight:700;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%/2 - 10px,300px),1fr));gap:34px 18px;margin-top:40px}
+.p{position:relative;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.p:hover{transform:scale(1.05) rotate(-1.5deg)}
+.p img{width:100%;aspect-ratio:4/3;object-fit:contain;filter:drop-shadow(0 18px 16px #000b)}
+.tag{position:absolute;z-index:1;right:0;top:-6px;background:var(--red);border:3px solid #fff;border-radius:14px;padding:4px 10px 0;font:400 clamp(1.6rem,4vw,2.6rem)/1.1 Lk;rotate:4deg}
+.tag small{color:var(--yellow);font-size:.7em}
+.p b{font:400 clamp(1.2rem,3vw,2rem)/1.05 Lk;-webkit-text-stroke:5px var(--black);paint-order:stroke fill}
+.p b em{font-style:normal;color:var(--yellow)}
+.p span{color:var(--yellow);font-size:.95rem}
+.p.big{grid-column:1/-1}.p.big img{max-width:760px;aspect-ratio:2/1}
+.p.big .tag{right:max(0px,calc(50% - 390px));font-size:clamp(2.2rem,5vw,3.6rem)}
+@media(max-width:700px){.yel{height:520px;top:-390px;right:-24vw}}
+@media(max-width:700px){.poster{padding-inline:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 10px}.tag{font-size:1.5rem}.p b{font-size:1.3rem}.p{justify-content:flex-start}}
+.where{margin-top:70px;text-align:center}.where h2{font-size:clamp(2rem,5vw,3.4rem);color:var(--yellow)}
+.where p{max-width:70ch;margin:14px auto}
+</style></head><body><i class="red"></i><i class="yel"></i>
+<main class="poster">
+<header><img src="../assets/img/logo.png" alt="Pampeño"><h1>Menú</h1><p class="open">Tocá un plato para pedirlo. Todos los días de 10:00 a 01:30.</p></header>
+<div class="grid" id="g"></div>
+<section class="where"><h2>¡Me hace el pollo!</h2><p id="br"></p></section>
+</main>
+<script src="../js/data.js"></script><script src="shared.js"></script>
+<script>
+const order=['ECO_PIERNA','ECO_ALA','CUARTO_PIERNA','CUARTO_ALA','SALCHIPOLLO','SALCHITRAGON','TRIPLE','SALCHIPAPA','BURGER','DOBLE_BURGER','TRIPLE_BURGER','LOMITO_PLATO','LOMITO_SAND','CARNE_PICADA','SALCHIMIX','ENTERO'];
+g.innerHTML=order.map(item).map(i=>{const [a,...r]=i.name.split(' ');return `<button class="p ${/ENTERO|SALCHIMIX/.test(i.sku)?'big':''}" data-add="${i.sku}" aria-label="Agregar ${i.name}, ${i.price} Bs"><i class="tag" style="font-style:normal">${i.price}<small>bs</small></i><img src="${src(i)}" alt=""><b>${a} <em>${r.join(' ')}</em></b></button>`}).join('');
+br.textContent='Sucursales: '+D.branches.map(b=>b.name).join(', ')+'.';
+</script></body></html>

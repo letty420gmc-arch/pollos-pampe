@@ -1,0 +1,34 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Mostrador | Pollo Pampeño</title><link rel="icon" href="../assets/img/logo.png"><link rel="stylesheet" href="shared.css">
+<style>
+body{background:#f4f4f5}
+header{position:sticky;top:0;z-index:5;background:var(--red);color:#fff}
+.bar{display:flex;align-items:center;gap:14px;padding:10px 20px}
+.bar img{height:52px}.bar h1{font-size:clamp(1.3rem,3vw,2rem)}.bar small{display:block;font:500 .9rem Bw}
+nav{display:flex;gap:8px;overflow-x:auto;padding:0 20px 12px;scrollbar-width:none}
+nav a{white-space:nowrap;border-radius:99px;padding:7px 16px;background:#0003;font-weight:700}
+nav a:first-child{background:var(--yellow);color:var(--black)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;max-width:1280px;margin:auto;padding:20px 20px 110px}
+h2{font-size:2rem;margin:18px 0 12px;scroll-margin-top:140px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:12px}
+.row{display:grid;grid-template-columns:150px 1fr auto;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:12px}
+.row img{width:150px;height:112px;object-fit:contain}.row img[src$=".jpg"]{object-fit:cover;width:112px;border-radius:50%;justify-self:center}
+.row h3{font:700 1.1rem/1.2 Bw}.row p{font-size:.88rem;color:#5b5b60}.row strong{font:400 1.5rem Lk;color:var(--red)}
+.row button{width:44px;height:44px;border-radius:50%;background:var(--yellow);font-size:1.6rem}
+aside{position:sticky;top:140px;align-self:start;background:#fff;border-radius:22px;padding:22px;border-top:8px solid var(--yellow)}
+aside h2{margin:0 0 12px}aside li{display:flex;justify-content:space-between;list-style:none;padding:8px 0;border-bottom:1px solid #eee}
+.tot{display:flex;justify-content:space-between;font:400 1.8rem Lk;margin:16px 0}
+.go{display:block;text-align:center;background:#128c4a;color:#fff;border-radius:99px;padding:14px;font-weight:700}
+@media(min-width:901px){.send{display:none}}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}aside{display:none}.row{grid-template-columns:112px 1fr auto;gap:8px}.row img{width:112px;height:90px}.row img[src$=".jpg"]{width:90px}nav{flex-wrap:wrap}}
+</style></head><body>
+<header><div class="bar"><img src="../assets/img/logo.png" alt="Pampeño"><h1>Hacé tu pedido<small>Abierto de 10:00 a 01:30. Recojo en 12 a 15 minutos.</small></h1></div><nav id="nav"></nav></header>
+<div class="wrap"><main id="m"></main>
+<aside><h2>Tu pedido</h2><ul id="ul"><li>Todavía no agregaste nada.</li></ul><p class="tot"><span>Total</span><span id="t">0 Bs</span></p><a class="go" id="go" href="https://wa.me/59167721020" target="_blank" rel="noopener">Enviar por WhatsApp</a></aside></div>
+<script src="../js/data.js"></script><script src="shared.js"></script>
+<script>
+const cats=[['pollos','Pollos'],['salchis','Salchis'],['burgers','Burgers y lomitos'],['compartir','Para compartir'],['porciones','Porciones']];
+nav.innerHTML=cats.map(c=>`<a href="#${c[0]}">${c[1]}</a>`).join('');
+m.innerHTML=cats.map(([k,n])=>`<h2 id="${k}">${n}</h2><div class="list">${D.items.filter(i=>i.cat===k).map(i=>`<article class="row"><img src="${src(i)}" alt=""><div><h3>${i.name}</h3><p>${i.desc}</p><strong>${i.price} Bs</strong></div><button data-add="${i.sku}" aria-label="Agregar ${i.name}">+</button></article>`).join('')}</div>`).join('');
+document.addEventListener('cart',()=>{ul.innerHTML=lines().map(l=>`<li><span>${l.n} x ${l.name}</span><b>${l.n*l.price} Bs</b></li>`).join('');t.textContent=total()+' Bs';go.href=wa()});
+</script></body></html>

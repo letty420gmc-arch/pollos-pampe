@@ -1,0 +1,35 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>En vivo | Pollo Pampeño</title><link rel="icon" href="../assets/img/logo.png"><link rel="stylesheet" href="shared.css">
+<style>
+body{background:var(--black);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:30px;align-items:center;max-width:1200px;margin:auto;padding:24px;min-height:100svh}
+.top>div>img{height:90px;margin-bottom:24px}
+h1{font-size:clamp(3rem,7vw,6.6rem);line-height:.95}h1 em{font-style:normal;color:var(--yellow)}
+.top p{font-size:1.25rem;margin:18px 0 26px;max-width:30ch}
+.btn{display:inline-block;background:var(--yellow);color:var(--black);border-radius:99px;padding:15px 30px;font-weight:700}
+.phone{position:relative;border-radius:30px;overflow:hidden;border:6px solid var(--red);aspect-ratio:9/16;max-height:88svh;justify-self:center;width:100%;max-width:430px}
+.phone video{width:100%;height:100%;object-fit:cover;filter:brightness(1.5) saturate(1.15)}
+.over{position:absolute;inset:auto 12px 12px;background:#fff;color:var(--black);border-radius:18px;padding:10px 12px;display:grid;grid-template-columns:84px 1fr auto;gap:10px;align-items:center}
+.over img{width:84px}.over b{display:block;font:400 1.5rem Lk;color:var(--red)}.over button,.d2 button{background:var(--red);color:#fff;border-radius:99px;padding:11px 16px}
+@media(max-width:800px){.top{grid-template-columns:1fr;gap:18px;padding:16px}.phone{order:-1;aspect-ratio:auto;height:56svh}.top>div>img{display:none}h1{font-size:2.8rem}}
+h2{font-size:clamp(2rem,5vw,3.6rem);padding:0 24px;max-width:1200px;margin:50px auto 20px}
+.reels{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 16px;max-width:1200px;margin:auto}
+.reels figure{flex:0 0 min(270px,70vw);scroll-snap-align:start}.reels video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:20px}
+figcaption{font-weight:700;padding-top:8px}
+.shelf{background:var(--red);padding:10px 0 120px;margin-top:40px}
+.d2s{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,250px),1fr));gap:14px;padding:0 24px;max-width:1200px;margin:auto}
+.d2{background:#fff;color:var(--black);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.d2 img{width:100%;aspect-ratio:4/3;object-fit:contain}.d2 h3{font:700 1.1rem/1.2 Bw;flex:1}.d2 div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}.d2 b{font:400 1.7rem Lk}
+</style></head><body>
+<section class="top">
+<div><img src="../assets/img/logo.png" alt="Pampeño"><h1>Mirá cómo sale.<br><em>Pedilo ya.</em></h1><p>Esto es nuestra cocina, no fotos de catálogo. 9 sucursales en Santa Cruz.</p><a class="btn" href="#carta">Ver la carta</a></div>
+<div class="phone"><video src="../assets/video/plancha-loop.mp4" poster="../assets/video/plancha-loop.jpg" autoplay muted loop playsinline></video>
+<div class="over"><img src="../assets/img/doble-burger.webp" alt=""><div>Doble burger<b>38 Bs</b></div><button data-add="DOBLE_BURGER">Agregar</button></div></div>
+</section>
+<h2>Lo último de la cocina</h2><div class="reels" id="r"></div>
+<section class="shelf" id="carta"><h2>Y ahora, a comer</h2><div class="d2s" id="s"></div></section>
+<script src="../js/data.js"></script><script src="shared.js"></script>
+<script>
+r.innerHTML=[['presas','¿Cuántas presas salen de un pollo?'],['burger','Armando la burger'],['pipoquines','Pipoquines'],['san-aurelio','Sucursal San Aurelio'],['promo-cbba','Promo en Cochabamba']].map(([f,t])=>`<figure><video controls playsinline preload="none" poster="../assets/video/${f}.jpg" src="../assets/video/${f}.mp4"></video><figcaption>${t}</figcaption></figure>`).join('');
+s.innerHTML=['TRIPLE','SALCHIPOLLO','SALCHIMIX','DOBLE_BURGER','ECO_PIERNA','SALCHIPAPA','LOMITO_SAND','ENTERO'].map(item).map(i=>`<article class="d2"><img src="${src(i)}" alt=""><h3>${i.name}</h3><div><b>${i.price} Bs</b><button data-add="${i.sku}">Agregar</button></div></article>`).join('');
+</script></body></html>

@@ -1,0 +1,36 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Presupuesto | Pollo Pampeño</title><link rel="icon" href="../assets/img/logo.png"><link rel="stylesheet" href="shared.css">
+<style>
+body{background:var(--yellow)}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px clamp(18px,5vw,64px)}
+header img{height:70px}header b{background:var(--black);color:#fff;border-radius:99px;padding:8px 16px}
+.ask{text-align:center;padding:20px 18px 30px}
+h1{font-size:clamp(3rem,9vw,8rem);line-height:.95}h1 span{color:var(--red);display:block}
+.amounts{display:flex;justify-content:center;gap:clamp(8px,2vw,20px);margin-top:28px;flex-wrap:wrap}
+.amounts button{width:clamp(76px,14vw,150px);aspect-ratio:1;border-radius:50%;background:#fff;font:400 clamp(1.7rem,4.5vw,3.4rem)/1 Lk;box-shadow:0 8px 0 #0e0b0a;transition:translate .15s}
+.amounts button small{display:block;font-size:.45em}
+.amounts button[aria-pressed=true]{background:var(--red);color:#fff;translate:0 6px;box-shadow:0 2px 0 #0e0b0a}
+.stage{background:var(--red);color:#fff;border-radius:40px 40px 0 0;padding:34px clamp(18px,5vw,64px) 120px;min-height:60svh}
+h2{font-size:clamp(1.8rem,4vw,3rem);margin-bottom:24px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),380px));justify-content:center;gap:20px}
+.c{background:#fff;color:var(--black);border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:8px;text-align:center}
+.c img{width:100%;height:230px;object-fit:contain}.c h3{font-size:1.8rem}.c p{color:#555;font-size:.95rem;min-height:3em}
+.c strong{font:400 4rem/1 Lk;color:var(--red)}.c em{font-style:normal;font-weight:700}
+.c button{background:var(--black);color:#fff;border-radius:99px;padding:14px}
+</style></head><body>
+<header><img src="../assets/img/logo.png" alt="Pampeño"><b>10:00 a 01:30</b></header>
+<section class="ask"><h1>¿Cuánto<span>tenés hoy?</span></h1><div class="amounts" id="am"></div></section>
+<main class="stage"><h2 id="h"></h2><div class="cards" id="cs"></div><p style="text-align:center;margin-top:26px"><a href="2-mostrador.html" style="font-weight:700;text-decoration:underline">Ver toda la carta</a></p></main>
+<script src="../js/data.js"></script><script src="shared.js"></script>
+<script>
+const opts=[20,30,50,110];
+am.innerHTML=opts.map(v=>`<button data-v="${v}">${v}<small>Bs</small></button>`).join('');
+function show(v){
+  [...am.children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));
+  const fit=D.items.filter(i=>i.cat!=='porciones'&&i.sku!=='CARNE_PICADA'&&i.price<=v).sort((a,b)=>b.price-a.price).slice(0,3);
+  h.textContent=`Con ${v} Bs te llevás`;
+  cs.innerHTML=fit.map(i=>`<article class="c"><img src="${src(i)}" alt=""><h3>${i.name}</h3><p>${i.desc}</p><strong>${i.price} Bs</strong><em>${v-i.price?`Te sobran ${v-i.price} Bs`:'Justo lo que tenés'}</em><button data-add="${i.sku}">Lo quiero</button></article>`).join('');
+}
+am.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.v)};
+show(30);
+</script></body></html>

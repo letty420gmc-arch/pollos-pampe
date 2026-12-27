@@ -1,0 +1,14 @@
+@font-face{font-family:Lk;src:url(../assets/font/luckiest.woff2) format("woff2")}
+@font-face{font-family:Bw;font-weight:500;src:url(../assets/font/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Bw;font-weight:700;src:url(../assets/font/barlow-latin-700-normal.woff2) format("woff2")}
+:root{--red:#d5121b;--yellow:#ffd200;--black:#0e0b0a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:500 1.0625rem/1.45 Bw,system-ui,sans-serif;background:#fff;color:var(--black)}
+img,video{max-width:100%;display:block}
+h1,h2,h3,.d{font-family:Lk,Impact,sans-serif;font-weight:400;line-height:1}
+a{color:inherit;text-decoration:none}
+button{font:700 1rem Bw,sans-serif;cursor:pointer;border:0;color:inherit}
+:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+.send{position:fixed;z-index:50;left:50%;translate:-50% 0;bottom:14px;width:min(520px,calc(100% - 28px));display:flex;justify-content:space-between;background:#128c4a;color:#fff;font-weight:700;padding:15px 22px;border-radius:99px;box-shadow:0 12px 28px -8px #000a}
+.send[hidden]{display:none}
