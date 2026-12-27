@@ -1,0 +1,36 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Atrapá tu pedido | Pollo Pampeño</title><link rel="icon" href="../assets/img/logo.png"><link rel="stylesheet" href="shared.css">
+<style>.head{display:flex;align-items:center;gap:14px;padding:12px 18px}.head img{height:56px;width:auto}.head h1{font-size:clamp(1.7rem,5vw,3.4rem)}.head p{font-size:.95rem}</style>
+<style>
+body{background:var(--black);color:#fff;padding-bottom:100px}
+.arena{position:relative;margin:0 12px;height:max(440px,68svh);border-radius:28px;overflow:hidden;background:var(--yellow);color:var(--black);touch-action:none;cursor:ew-resize;user-select:none}
+.fall{position:absolute;width:clamp(130px,18vw,220px);translate:-50% 0;pointer-events:none;filter:drop-shadow(0 8px 6px #0006)}
+.fall span{display:block;width:max-content;margin:auto;background:var(--red);color:#fff;border-radius:99px;padding:0 10px;font:400 1.1rem Lk}
+.tray{position:absolute;bottom:14px;left:50%;translate:-50%;width:clamp(120px,18vw,210px);height:54px;border-radius:12px 12px 40px 40px;background:var(--red);border:5px solid var(--black);color:#fff;display:grid;place-items:center;font:400 1.3rem Lk}
+.start{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;text-align:center}
+.start button{background:var(--red);color:#fff;border-radius:99px;padding:18px 40px;font:400 2rem Lk}
+.start p{max-width:30ch;margin:0 auto 16px;font-weight:700;font-size:1.2rem;padding:0 16px}
+ul{list-style:none;padding:12px 18px;display:flex;flex-wrap:wrap;gap:8px}
+li button{background:#fff;color:var(--black);border-radius:99px;padding:8px 14px}
+</style></head><body>
+<header class="head"><img src="../assets/img/logo.png" alt="Pampeño"><div><h1>Atrapá tu pedido</h1><p>Lo que cae en la bandeja entra al pedido. Tocá un plato de la lista para sacarlo.</p></div></header>
+<div class="arena" id="ar"><div class="tray" id="tr">0 Bs</div><div class="start" id="st"><p id="msg">Mové la bandeja con el dedo, el mouse o las flechas. Entran hasta 5 platos.</p><button id="go">Jugar</button></div></div>
+<ul id="ul"></ul>
+<script src="../js/data.js"></script><script src="shared.js"></script>
+<script>
+const skus=['ECO_PIERNA','ECO_ALA','TRIPLE','SALCHIPOLLO','SALCHIPAPA','DOBLE_BURGER','LOMITO_SAND','P_PAPA'];
+let on=false,px=.5,got=0,fall=[],last,wait,k=0;
+const move=v=>{px=Math.max(.08,Math.min(.92,v));tr.style.left=px*100+'%'};
+ar.onpointermove=ar.onpointerdown=e=>{const r=ar.getBoundingClientRect();move((e.clientX-r.left)/r.width)};
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(px-.08);if(e.key==='ArrowRight')move(px+.08)});
+function stop(){on=false;fall.forEach(f=>f.el.remove());fall=[];msg.textContent='Bandeja llena. Revisá tu lista y enviá el pedido.';go.textContent='Jugar otra vez';st.hidden=false}
+function tick(t){if(!on)return;const dt=Math.min(.05,(t-last)/1000);last=t;wait-=dt;const H=ar.clientHeight,W=ar.clientWidth;
+  if(wait<=0){wait=1.1;const i=item(skus[(k*3+(Math.random()*3|0))%skus.length]);k++;const el=document.createElement('div');el.className='fall';el.innerHTML=`<img src="${src(i)}" alt=""><span>${i.price} Bs</span>`;const x=.12+Math.random()*.76;el.style.left=x*100+'%';ar.append(el);fall.push({el,i,x,y:-120})}
+  for(const f of [...fall]){f.y+=H*.34*dt;f.el.style.top=f.y+'px';const bottom=f.y+f.el.offsetHeight;
+    if(bottom>H-66&&bottom<H-20&&Math.abs(f.x-px)*W<tr.offsetWidth/2+20){f.el.remove();fall.splice(fall.indexOf(f),1);got++;add(f.i.sku);if(got>=5)return stop()}
+    else if(f.y>H){f.el.remove();fall.splice(fall.indexOf(f),1)}}
+  requestAnimationFrame(tick)}
+go.onclick=()=>{[...lines()].forEach(l=>{for(let j=0;j<l.n;j++)take(l.sku)});got=0;wait=0;st.hidden=true;on=true;last=performance.now();requestAnimationFrame(tick)};
+document.addEventListener('cart',()=>{got=lines().reduce((a,l)=>a+l.n,0);tr.textContent=total()+' Bs';ul.innerHTML=lines().map(l=>`<li><button data-take="${l.sku}">${l.n} x ${l.name} ✕</button></li>`).join('')});
+ul.onclick=e=>{const b=e.target.closest('[data-take]');if(b)take(b.dataset.take)};
+</script></body></html>

@@ -19,3 +19,10 @@ Fixed afterwards, not re-scored: poster badges and phone names, counter photo si
 
 ## Open
 Below the cook bar. Owner to pick a direction. No mascot figure from the printed menu yet. Video mock depends on better lit footage.
+
+## Round 4 (2026-12-27)
+Feedback: "make another 5 and maek sure this time they are very creative and interactive."
+Built public/mocks/6-10: drag-to-set table, spin wheel, catch game, delivery map, swipe deck.
+Measured: each interaction scripted in a desktop and phone browser, no page errors, no sideways scroll.
+Fixed: table hint, plate drag-off, map bounds and labels, swipe buttons on phone, wheel and falling plate size.
+No outside critic this round (self-checked only). Not tried on a physical phone.

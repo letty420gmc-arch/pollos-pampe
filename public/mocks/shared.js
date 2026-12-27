@@ -17,3 +17,9 @@ document.addEventListener('cart', () => {
   a.href = wa();
   a.innerHTML = `<span>Enviar por WhatsApp (${lines().reduce((t, l) => t + l.n, 0)})</span><span>${total()} Bs</span>`;
 });
+function take(sku){
+  if (!cart[sku]) return;
+  if (!--cart[sku]) delete cart[sku];
+  document.dispatchEvent(new Event('cart'));
+}
+document.addEventListener('cart', () => { const a = document.querySelector('.send'); if (a) a.hidden = !total(); });

@@ -1,0 +1,40 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>La mesa | Pollo Pampeño</title><link rel="icon" href="../assets/img/logo.png"><link rel="stylesheet" href="shared.css">
+<style>.head{display:flex;align-items:center;gap:14px;padding:12px 18px}.head img{height:56px;width:auto}.head h1{font-size:clamp(1.7rem,5vw,3.4rem)}.head p{font-size:.95rem}</style>
+<style>
+body{background:var(--black);color:#fff;padding-bottom:90px}
+.table{position:relative;margin:0 12px;height:min(54svh,620px);min-height:330px;border-radius:28px;border:10px solid var(--yellow);overflow:hidden;touch-action:none;
+background:var(--red) repeating-conic-gradient(#0002 0 25%,transparent 0 50%) 0 0/64px 64px}
+.hint{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;font:400 clamp(1.6rem,4vw,3rem)/1.2 Lk;pointer-events:none}.hint[hidden]{display:none}
+.dish{position:absolute;width:clamp(130px,22vw,250px);translate:-50% -50%;cursor:grab;touch-action:none;filter:drop-shadow(0 14px 10px #0009);animation:drop .45s cubic-bezier(.2,1.5,.4,1)}
+.dish:active{cursor:grabbing;scale:1.08}
+.dish.out{opacity:.4}
+@keyframes drop{from{scale:1.8;opacity:0;rotate:30deg}}
+.info{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;font:400 1.6rem Lk;color:var(--yellow)}
+.shelf{display:flex;gap:10px;overflow-x:auto;padding:4px 12px 14px}
+.shelf button{flex:0 0 140px;background:#fff;color:var(--black);border-radius:18px;padding:8px;font-size:.85rem}
+.shelf img{width:100%;height:80px;object-fit:contain;pointer-events:none}
+.shelf b{display:block;font:400 1.2rem Lk;color:var(--red)}
+</style></head><body>
+<header class="head"><img src="../assets/img/logo.png" alt="Pampeño"><div><h1>Armá tu mesa</h1><p>Tocá un plato para servirlo. Arrastralo donde quieras; sacalo de la mesa para quitarlo.</p></div></header>
+<div class="table" id="tb"><p class="hint" id="hint">La mesa está vacía.<br>¿Quién tiene hambre?</p></div>
+<div class="info"><span id="cnt">0 platos</span><span id="sum">0 Bs</span></div>
+<div class="shelf" id="sh"></div>
+<script src="../js/data.js"></script><script src="shared.js"></script>
+<script>
+const skus=['TRIPLE','SALCHIMIX','ENTERO','ECO_PIERNA','ECO_ALA','CUARTO_ALA','SALCHIPOLLO','SALCHITRAGON','SALCHIPAPA','DOBLE_BURGER','TRIPLE_BURGER','LOMITO_PLATO','P_PAPA','P_ARROZ'];
+sh.innerHTML=skus.map(item).map(i=>`<button data-s="${i.sku}"><img src="${src(i)}" alt="">${i.name}<b>${i.price} Bs</b></button>`).join('');
+let n=0;
+const refresh=()=>{const c=tb.querySelectorAll('.dish').length;hint.hidden=c>0;cnt.textContent=c+(c===1?' plato':' platos');sum.textContent=total()+' Bs'};
+sh.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=item(b.dataset.s),d=document.createElement('img');
+  d.className='dish';d.src=src(i);d.alt=i.name+'. Tocá Suprimir para quitar';d.tabIndex=0;d.draggable=false;
+  const k=n++;d.style.left=(22+(k*29)%60)+'%';d.style.top=(28+(k%3)*22)+'%';d.style.rotate=((k*37)%17-8)+'deg';tb.append(d);
+  const gone=()=>{d.remove();take(i.sku);refresh()};
+  const out=ev=>{const r=tb.getBoundingClientRect();return ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom};
+  d.onpointerdown=ev=>{ev.preventDefault();tb.append(d);d.setPointerCapture(ev.pointerId);d.style.animation='none';
+    d.onpointermove=m=>{const r=tb.getBoundingClientRect();d.style.left=(m.clientX-r.left)+'px';d.style.top=(m.clientY-r.top)+'px';d.classList.toggle('out',out(m))};
+    d.onpointerup=u=>{d.onpointermove=d.onpointerup=null;if(out(u))gone()}};
+  d.onkeydown=ev=>{if(ev.key==='Delete'||ev.key==='Backspace')gone()};
+  add(i.sku);refresh();
+};
+</script></body></html>

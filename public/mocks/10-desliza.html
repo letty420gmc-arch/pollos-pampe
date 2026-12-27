@@ -1,0 +1,37 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Deslizá | Pollo Pampeño</title><link rel="icon" href="../assets/img/logo.png"><link rel="stylesheet" href="shared.css">
+<style>.head{display:flex;align-items:center;gap:14px;padding:12px 18px}.head img{height:56px;width:auto}.head h1{font-size:clamp(1.7rem,5vw,3.4rem)}.head p{font-size:.95rem}</style>
+<style>
+body{background:var(--red);color:#fff;text-align:center;overflow:hidden;padding-bottom:100px}html{overflow-x:hidden}
+.head{justify-content:center;text-align:left}
+.deck{position:relative;width:min(92vw,400px);height:min(62svh,520px);min-height:390px;margin:8px auto}
+.c{position:absolute;inset:0;background:#fff;color:var(--black);border-radius:30px;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:8px;box-shadow:0 18px 30px #0007;touch-action:none;cursor:grab;user-select:none;transition:transform .35s,opacity .35s}
+.c img{width:100%;flex:1;min-height:0;object-fit:contain;pointer-events:none}.c h2{font-size:2.2rem}.c b{font:400 3.4rem Lk;color:var(--red)}
+.st{position:absolute;top:22px;border:6px solid;border-radius:14px;padding:4px 14px;font:400 2rem Lk;opacity:0}
+.si{left:18px;color:#128c4a;rotate:-14deg}.no{right:18px;color:var(--red);rotate:14deg}
+.btns{display:flex;justify-content:center;gap:14px;margin-top:20px}
+.btns button{border-radius:99px;padding:16px 26px;font:400 1.4rem Lk;background:var(--black);color:#fff}.btns #yes{background:var(--yellow);color:var(--black)}
+@media(max-width:500px){.btns{gap:8px}.btns button{padding:14px 18px;font-size:1.2rem}}
+.end{padding:30px}.end button{background:var(--yellow);border-radius:99px;padding:14px 26px;margin-top:16px}
+</style></head><body>
+<header class="head"><img src="../assets/img/logo.png" alt="Pampeño"><div><h1>¿Se te antoja?</h1><p>Deslizá a la derecha para pedirlo, a la izquierda para pasar.</p></div></header>
+<div class="deck" id="dk"></div>
+<div class="btns" id="bt"><button id="nope">Paso</button><button id="back">Volver</button><button id="yes">¡Quiero!</button></div>
+<script src="../js/data.js"></script><script src="shared.js"></script>
+<script>
+const skus=['TRIPLE','SALCHIPOLLO','DOBLE_BURGER','SALCHIMIX','LOMITO_PLATO','ECO_PIERNA','SALCHIPAPA','ENTERO','TRIPLE_BURGER','LOMITO_SAND'];
+let at=0,hist=[];
+function draw(){if(at>=skus.length){dk.innerHTML=`<div class="end"><h2>${total()?'Tu antojo suma '+total()+' Bs':'Nada te tentó'}</h2><p>${lines().map(l=>l.n+' x '+l.name).join(', ')}</p><button id="again">Ver de nuevo</button></div>`;again.onclick=()=>{at=0;hist=[];draw()};return}
+  dk.innerHTML=skus.slice(at,at+3).reverse().map((s,j,a)=>{const i=item(s),d=a.length-1-j;return `<article class="c" style="transform:translateY(${d*12}px) scale(${1-d*.04})"><span class="st si">¡Sí!</span><span class="st no">Paso</span><img src="${src(i)}" alt=""><h2>${i.name}</h2><p>${i.desc}</p><b>${i.price} Bs</b></article>`}).join('');
+  const c=dk.lastElementChild;let x0=null,dx=0;
+  c.onpointerdown=e=>{x0=e.clientX;c.setPointerCapture(e.pointerId);c.style.transition='none'};
+  c.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;c.children[0].style.opacity=dx/90;c.children[1].style.opacity=-dx/90};
+  c.onpointerup=c.onpointercancel=()=>{x0=null;c.style.transition='';if(Math.abs(dx)>90)vote(dx>0);else{c.style.transform='';c.children[0].style.opacity=c.children[1].style.opacity=0}}}
+let busy=false;
+function vote(y){if(busy||at>=skus.length)return;busy=true;const c=dk.lastElementChild,s=skus[at];c.style.transform=`translateX(${y?130:-130}%) rotate(${y?24:-24}deg)`;c.style.opacity=0;c.children[y?0:1].style.opacity=1;
+  hist.push(y);if(y)add(s);setTimeout(()=>{at++;busy=false;draw()},300)}
+yes.onclick=()=>vote(true);nope.onclick=()=>vote(false);
+back.onclick=()=>{if(busy||!at)return;at--;if(hist.pop())take(skus[at]);draw()};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')vote(true);if(e.key==='ArrowLeft')vote(false)});
+draw();
+</script></body></html>

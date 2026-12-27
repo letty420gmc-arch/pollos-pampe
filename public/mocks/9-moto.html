@@ -1,0 +1,37 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>La moto | Pollo Pampeño</title><link rel="icon" href="../assets/img/logo.png"><link rel="stylesheet" href="shared.css">
+<style>.head{display:flex;align-items:center;gap:14px;padding:12px 18px}.head img{height:56px;width:auto}.head h1{font-size:clamp(1.7rem,5vw,3.4rem)}.head p{font-size:.95rem}</style>
+<style>
+body{background:var(--black);color:#fff;padding-bottom:100px}
+.wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;padding:0 14px}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}}
+svg{width:100%;height:auto;max-height:78svh;background:var(--yellow);border-radius:28px;touch-action:none;cursor:crosshair;user-select:none}
+.card{background:#fff;color:var(--black);border-radius:28px;padding:22px}
+.card h2{font-size:2rem;margin-bottom:6px}.card .fee{font:400 3.2rem Lk;color:var(--red)}
+.bar{height:14px;border-radius:9px;background:#eee;margin:12px 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--red)}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.pk button{background:#f2f2f2;border-radius:16px;padding:6px;font-size:.8rem}.pk img{width:100%;height:64px;object-fit:contain}
+.gps{background:var(--black);color:#fff;border-radius:99px;padding:12px 18px;margin-top:6px}
+</style></head><body>
+<header class="head"><img src="../assets/img/logo.png" alt="Pampeño"><div><h1>¿Dónde te lo llevamos?</h1><p>Tocá el mapa donde estás y mirá salir la moto.</p></div></header>
+<div class="wrap"><svg id="map" viewBox="0 -470 800 1170" aria-label="Mapa esquemático de Santa Cruz con las sucursales"></svg>
+<div class="card"><h2 id="bn">Elegí tu punto</h2><p id="bd">Mapa esquemático. La distancia es en línea recta y el envío se confirma al despachar.</p><p class="fee" id="fee"></p><div class="bar"><i id="pr"></i></div><p id="stt" role="status"></p><button class="gps" id="gps">Usar mi ubicación</button><div class="pk" id="pk"></div></div></div>
+<script src="../js/data.js"></script><script src="shared.js"></script>
+<script>
+const C={lat:-17.7833,lng:-63.1821},S=40,kmLat=111.2,kmLng=105.9;
+const xy=p=>[400+(p.lng-C.lng)*kmLng*S,400-(p.lat-C.lat)*kmLat*S];
+const km=(a,b)=>Math.hypot((a.lat-b.lat)*kmLat,(a.lng-b.lng)*kmLng);
+const B=D.branches;
+map.innerHTML=[1.2,2.4,3.6,4.8,6.4,10,14,19].map(r=>`<circle cx="400" cy="400" r="${r*S}" fill="none" stroke="#fff" stroke-width="12"/>`).join('')+[0,45,90,135,180,225,270,315].map(a=>`<line x1="400" y1="400" x2="${400+1000*Math.cos(a*Math.PI/180)}" y2="${400+1000*Math.sin(a*Math.PI/180)}" stroke="#fff" stroke-width="7"/>`).join('')+`<line id="route" stroke="#0e0b0a" stroke-width="7" stroke-dasharray="14 12"/>`+B.map((b,i)=>{const[x,y]=xy(b),n=b.name.split(' ·')[0],[dx,dy,an]=({'San Aurelio':[0,48],'Doble vía Km 6':[0,48],'Radial 17½':[8,-22,'end'],'3 Pasos al Frente':[-14,-6,'end']})[n]||[0,-24];return `<g id="b${i}"><circle cx="${x}" cy="${y}" r="15" fill="#d5121b" stroke="#0e0b0a" stroke-width="4"/><text x="${x+dx}" y="${y+dy}" text-anchor="${an||'middle'}" font-size="28" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="6">${n}</text></g>`}).join('')+`<g id="me" style="display:none"><circle r="17" fill="#0e0b0a" stroke="#fff" stroke-width="6"/></g><text id="moto" font-size="56" text-anchor="middle" style="display:none">🛵</text>`;
+const $=id=>document.getElementById(id);let raf;
+function go(p){const b=B.reduce((a,c)=>km(p,c)<km(p,a)?c:a),d=km(p,b),f=D.fees.find(f=>d<=f[0]),[x1,y1]=xy(b),[x2,y2]=xy(p);
+  B.forEach((c,i)=>$('b'+i).firstChild.setAttribute('r',c===b?24:15));
+  for(const[k,v]of Object.entries({x1,y1,x2,y2}))$('route').setAttribute(k,v);
+  $('me').style.display=$('moto').style.display='';$('me').setAttribute('transform',`translate(${x2} ${y2})`);
+  bn.textContent=b.name;bd.textContent=`A ${d.toFixed(1)} km en línea recta.`;fee.textContent=f?`Envío ${f[1]} Bs`:'Lo cotiza el operador';
+  cancelAnimationFrame(raf);const t0=performance.now();
+  (function step(t){const u=Math.max(0,Math.min(1,(t-t0)/2500));$('moto').setAttribute('x',x1+(x2-x1)*u);$('moto').setAttribute('y',y1+(y2-y1)*u+18);pr.style.width=u*100+'%';stt.textContent=u<1?'La moto va en camino (simulación)':'Así de cerca estás. Elegí qué te llevamos.';if(u<1)raf=requestAnimationFrame(step)})(t0)}
+map.onclick=e=>{const m=new DOMPoint(e.clientX,e.clientY).matrixTransform(map.getScreenCTM().inverse());go({lat:C.lat-(m.y-400)/S/kmLat,lng:C.lng+(m.x-400)/S/kmLng})};
+gps.onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>go({lat:p.coords.latitude,lng:p.coords.longitude}),()=>stt.textContent='No pudimos leer tu ubicación. Tocá el mapa.'):stt.textContent='Tocá el mapa.';
+pk.innerHTML=['TRIPLE','SALCHIPOLLO','DOBLE_BURGER','ECO_PIERNA','SALCHIMIX','ENTERO'].map(item).map(i=>`<button data-add="${i.sku}"><img src="${src(i)}" alt="">${i.name}<br><b>${i.price} Bs</b></button>`).join('');
+</script></body></html>
