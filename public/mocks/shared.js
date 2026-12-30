@@ -23,3 +23,10 @@ function take(sku){
   document.dispatchEvent(new Event('cart'));
 }
 document.addEventListener('cart', () => { const a = document.querySelector('.send'); if (a) a.hidden = !total(); });
+
+/* a way back to the list (not shown when the page is framed) */
+if (window.top === window) {
+  const back = document.body.appendChild(document.createElement('a'));
+  back.href = 'index.html'; back.textContent = '← Mockups';
+  back.style.cssText = 'position:fixed;left:10px;bottom:78px;z-index:60;background:#fff;color:#0e0b0a;border:3px solid #ffd200;border-radius:99px;padding:7px 14px;font-weight:700;box-shadow:0 6px 16px #0008';
+}
